@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #14162b;
+  color: #f2f2f7;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+main { padding: 16px; }
+
+.carta {
+  --cor: #9aa0a6;
+  width: 280px;
+  height: 380px;
+  margin: 0 auto;
+  border: 6px solid var(--cor);
+  border-radius: 18px;
+  background: #23264a;
+  box-shadow: 0 0 24px var(--cor);
+  overflow: hidden;
+}
+
+/* Raridades */
+.carta.comum    { --cor: #9aa0a6; }
+.carta.raro     { --cor: #3d8bfd; }
+.carta.epico    { --cor: #a855f7; }
+.carta.lendario { --cor: #ffc107; }
+
+.verso, .frente { height: 100%; }
+
+.verso {
+  display: none;
+  place-items: center;
+  font-size: 96px;
+}
+
+.frente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.carta.fechada .verso  { display: grid; }
+.carta.fechada .frente { display: none; }
+
+.carta.abrindo { animation: tremer 0.4s infinite; }
+.carta.revelada { animation: revelar 0.5s ease-out; }
+
+.etiqueta {
+  padding: 2px 14px;
+  border-radius: 20px;
+  background: var(--cor);
+  color: #14162b;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.frente img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.frente h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  text-transform: capitalize;
+}
+
+button {
+  padding: 12px 32px;
+  border: 0;
+  border-radius: 30px;
+  background: #ffc107;
+  color: #14162b;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.5; cursor: wait; }
+
+@keyframes tremer {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes revelar {
+  from { transform: rotateY(90deg) scale(0.8); }
+  to   { transform: rotateY(0) scale(1); }
+}
